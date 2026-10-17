@@ -210,9 +210,10 @@ done
 
 # Populate files array with files to process
 populate_files() {
-  info "Files to process: "
+  info "=== Files found ==="
   if [[ -n "${input_file}" ]]; then
     files=("${input_file}")
+    info "${file}"
   else
     for file in "${root_dir}"/*."${ext}"; do
       if [[ -f "$file" ]]; then
@@ -221,6 +222,7 @@ populate_files() {
       fi
     done
   fi
+  info ""
 }
 
 # Process streams and populate global map_args and kept_streams
@@ -393,9 +395,16 @@ if [[ ${#commands[@]} -eq 0 ]]; then
   exit 0
 fi
 
-info "\n=== SUMMARY OF CHANGES ==="
+info ""
+info "=== Files to be processed ==="
+for file in "${files_to_process[@]}"; do
+  info "${file}"
+done
+
+info ""
+info "=== SUMMARY OF CHANGES ==="
 for stream_info in "${streams_info[@]}"; do
-  info "${stream_info}\n"
+  info "${stream_info}"
 done
 
 # Prompt for confirmation if not in dry-run mode
