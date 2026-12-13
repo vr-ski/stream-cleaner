@@ -191,6 +191,11 @@ if [[ -n "${root_dir}" && -z "${ext}" ]]; then
   log "Using root_dir without extention defaults to mkv"
 fi
 
+if [[ -n "${input_file}" && -z "${o_ext}" ]]; then
+  ext="${input_file##*.}"
+  log "Using extension ${ext}"
+fi
+
 if [[ -z "${o_ext}" ]]; then
   o_ext="${ext}"
 fi
@@ -213,7 +218,7 @@ populate_files() {
   info "=== Files found ==="
   if [[ -n "${input_file}" ]]; then
     files=("${input_file}")
-    info "${file}"
+    info "${input_file}"
   else
     for file in "${root_dir}"/*."${ext}"; do
       if [[ -f "$file" ]]; then
